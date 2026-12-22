@@ -1,0 +1,65 @@
+.student-home {
+  max-width: 900px;
+}
+
+.student-home h2 {
+  font-size: 22px;
+  margin: 32px 0 16px;
+}
+
+.dash-button {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background-color: var(--maroon);
+  color: var(--cream);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 24px;
+}
+
+.stat-card {
+  padding: 16px;
+  border-radius: 8px;
+  background-color: var(--beige);
+}
+
+.stat-card strong {
+  font-size: 28px;
+  color: var(--maroon);
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.section-title a {
+  color: var(--maroon);
+  font-weight: 600;
+}
+
+.table-box {
+  overflow-x: auto;
+  border: 1px solid var(--sand);
+  border-radius: 8px;
+  background-color: var(--beige);
+}
+
+.table-box table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-box th,
+.table-box td {
+  padding: 12px 16px;
+  text-align: left;
+}

@@ -1,21 +1,25 @@
 import { Routes, Route } from 'react-router'
-import Navbar from './components/Navbar'
-import Footer from './components/Footer'
+import PublicLayout from './layouts/PublicLayout'
+import StudentLayout from './layouts/StudentLayout'
 import Home from './pages/Home'
 import Login from './pages/Login'
 import Register from './pages/Register'
+import StudentDashboard from './pages/StudentDashboard'
 
 function App() {
   return (
-    <div>
-      <Navbar />
-      <Routes>
+    <Routes>
+      <Route element={<PublicLayout />}>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
-      </Routes>
-      <Footer />
-    </div>
+      </Route>
+
+      <Route path="/dashboard" element={<StudentLayout />}>
+        <Route index element={<StudentDashboard />} />
+        <Route path="*" element={<h1>Coming soon</h1>} />
+      </Route>
+    </Routes>
   )
 }
 

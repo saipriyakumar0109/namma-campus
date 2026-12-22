@@ -1,0 +1,47 @@
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 230px;
+  flex-shrink: 0;
+  padding: 24px 16px;
+  background-color: var(--beige);
+}
+
+.sidebar a {
+  color: var(--dark-maroon);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.sidebar .sidebar-logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--maroon);
+  margin-bottom: 8px;
+}
+
+.sidebar a.active {
+  color: var(--maroon);
+  text-decoration: underline;
+}
+
+.dashboard-content {
+  flex: 1;
+  padding: 32px;
+}
+
+@media (max-width: 700px) {
+  .dashboard {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    width: 100%;
+  }
+}
