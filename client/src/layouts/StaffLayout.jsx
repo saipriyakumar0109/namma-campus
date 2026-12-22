@@ -1,15 +1,26 @@
-import { Link, Outlet } from 'react-router'
+import { useEffect } from 'react'
+import { Link, NavLink, Outlet, useLocation } from 'react-router'
 import './StudentLayout.css'
 
 function StaffLayout() {
+  const location = useLocation()
+
+  useEffect(() => {
+    if (location.hash) {
+      document.getElementById(location.hash.slice(1))?.scrollIntoView()
+    } else {
+      window.scrollTo(0, 0)
+    }
+  }, [location])
+
   return (
     <div className="dashboard">
       <aside className="sidebar">
         <Link to="/" className="sidebar-logo">NAMMA CAMPUS</Link>
-        <Link to="/staff">Dashboard</Link>
-        <a href="#assigned">Assigned Complaints</a>
-        <a href="#update">Update Status</a>
-        <Link to="/staff/profile">My Profile</Link>
+        <NavLink to="/staff" end>Dashboard</NavLink>
+        <Link to="/staff/complaints">Assigned Complaints</Link>
+        <Link to="/staff/complaints#update">Update Complaint Status</Link>
+        <NavLink to="/staff/profile">My Profile</NavLink>
         <Link to="/login">Log Out</Link>
       </aside>
 

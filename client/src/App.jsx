@@ -11,6 +11,7 @@ import MyComplaints from './pages/MyComplaints'
 import ComplaintDetails from './pages/ComplaintDetails'
 import CampusVoice from './pages/CampusVoice'
 import SubmitIdea from './pages/SubmitIdea'
+import StaffHome from './pages/StaffHome'
 import StaffDashboard from './pages/StaffDashboard'
 
 function App() {
@@ -33,7 +34,8 @@ function App() {
       </Route>
 
       <Route path="/staff" element={<StaffLayout />}>
-        <Route index element={<StaffDashboard />} />
+        <Route index element={<StaffHome />} />
+        <Route path="complaints" element={<StaffDashboard />} />
         <Route path="*" element={<h1>Coming soon</h1>} />
       </Route>
     </Routes>
