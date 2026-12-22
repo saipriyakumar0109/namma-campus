@@ -1,0 +1,58 @@
+.voice-banner {
+  margin-top: 24px;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: var(--beige);
+}
+
+.voice-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.voice-filters button {
+  padding: 8px 18px;
+  border: 1px solid var(--maroon);
+  border-radius: 6px;
+  background-color: var(--beige);
+  color: var(--maroon);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.voice-filters button.selected {
+  background-color: var(--maroon);
+  color: var(--cream);
+}
+
+.idea-card {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+  padding: 16px;
+  border: 1px solid var(--maroon);
+  border-radius: 8px;
+  background-color: var(--beige);
+}
+
+.idea-side {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-weight: 600;
+}
+
+.idea-side button {
+  border: none;
+  background: none;
+  color: var(--maroon);
+  font: inherit;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
