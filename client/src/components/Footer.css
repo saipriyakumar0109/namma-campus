@@ -1,0 +1,7 @@
+.footer {
+  background-color: var(--beige);
+  padding: 24px 16px;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+}

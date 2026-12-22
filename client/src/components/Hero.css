@@ -1,0 +1,45 @@
+.hero {
+  padding: 32px 32px 48px;
+  border-bottom: 1px solid var(--sand);
+}
+
+.hero h1 {
+  font-size: clamp(40px, 7vw, 72px);
+  margin-bottom: 20px;
+}
+
+.hero p {
+  font-size: 18px;
+  margin-bottom: 32px;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.button {
+  padding: 14px 22px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.button-primary {
+  background-color: var(--maroon);
+  color: var(--cream);
+}
+
+.button-primary:hover {
+  background-color: var(--dark-maroon);
+}
+
+.button-secondary {
+  background-color: var(--beige);
+  color: var(--maroon);
+}
+
+.button-secondary:hover {
+  background-color: var(--sand);
+}

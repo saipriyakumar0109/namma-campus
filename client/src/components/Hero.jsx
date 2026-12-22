@@ -1,0 +1,25 @@
+import './Hero.css'
+
+function Hero() {
+  return (
+    <section className="hero" id="home">
+      <h1>
+        Our Campus.<br />
+        Our Voice.<br />
+        Our Change.
+      </h1>
+
+      <p>
+        A simple way to report campus issues, track their progress and
+        share ideas for a better campus.
+      </p>
+
+      <div className="hero-buttons">
+        <a href="#login" className="button button-primary">Report an Issue</a>
+        <a href="#campus-voice" className="button button-secondary">Explore Campus Voice</a>
+      </div>
+    </section>
+  )
+}
+
+export default Hero
