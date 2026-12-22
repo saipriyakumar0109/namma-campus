@@ -1,0 +1,25 @@
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin: 20px 0;
+}
+
+.filters input,
+.filters select {
+  padding: 10px 12px;
+  border: 1px solid var(--maroon);
+  border-radius: 6px;
+  background-color: var(--beige);
+  font: inherit;
+}
+
+.filters input {
+  width: 100%;
+  max-width: 360px;
+}
+
+.view-link {
+  color: var(--maroon);
+  font-weight: 600;
+}
