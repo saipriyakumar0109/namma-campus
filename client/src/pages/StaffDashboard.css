@@ -1,0 +1,38 @@
+.staff-stats {
+  margin-top: 16px;
+}
+
+.table-button {
+  border: none;
+  background: none;
+  color: var(--maroon);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.update-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 8px;
+  background-color: var(--beige);
+}
+
+.update-form select,
+.update-form textarea {
+  padding: 10px;
+  border: 1px solid var(--maroon);
+  border-radius: 6px;
+  background-color: var(--cream);
+  font: inherit;
+}
+
+.update-form button {
+  align-self: flex-end;
+  border: none;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
