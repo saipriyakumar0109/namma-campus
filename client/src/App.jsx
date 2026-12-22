@@ -9,6 +9,7 @@ import SubmitComplaint from './pages/SubmitComplaint'
 import MyComplaints from './pages/MyComplaints'
 import ComplaintDetails from './pages/ComplaintDetails'
 import CampusVoice from './pages/CampusVoice'
+import SubmitIdea from './pages/SubmitIdea'
 
 function App() {
   return (
@@ -25,6 +26,7 @@ function App() {
         <Route path="complaints" element={<MyComplaints />} />
         <Route path="complaints/:id" element={<ComplaintDetails />} />
         <Route path="voice" element={<CampusVoice />} />
+        <Route path="voice/new" element={<SubmitIdea />} />
         <Route path="*" element={<h1>Coming soon</h1>} />
       </Route>
     </Routes>
