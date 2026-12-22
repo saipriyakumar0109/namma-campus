@@ -15,7 +15,7 @@ function Register() {
     setForm({ ...form, [event.target.name]: event.target.value })
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
 
     if (form.password !== form.confirmPassword) {
@@ -23,7 +23,21 @@ function Register() {
       return
     }
 
-    setMessage('Registration is not connected yet. We will add it with the backend.')
+    try {
+      const response = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: form.name,
+          email: form.email,
+          password: form.password,
+        }),
+      })
+      const data = await response.json()
+      setMessage(data.message)
+    } catch {
+      setMessage('Could not reach the server. Please try again.')
+    }
   }
 
   return (
