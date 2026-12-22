@@ -17,7 +17,7 @@ function Hero() {
 
       <div className="hero-buttons">
         <Link to="/login" className="button button-primary">Report an Issue</Link>
-        <a href="#campus-voice" className="button button-secondary">Explore Campus Voice</a>
+        <Link to="/dashboard/voice" className="button button-secondary">Explore Campus Voice</Link>
       </div>
     </section>
   )

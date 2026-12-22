@@ -8,8 +8,8 @@ function Navbar() {
 
       <nav className="nav-links">
         <Link to="/">Home</Link>
-        <a href="/#how-it-works">How It Works</a>
-        <a href="/#campus-voice">Campus Voice</a>
+        <Link to="/#how-it-works">How It Works</Link>
+        <Link to="/dashboard/voice">Campus Voice</Link>
         <Link to="/login">Login</Link>
       </nav>
     </header>
