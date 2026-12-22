@@ -1,0 +1,86 @@
+.submit-page {
+  max-width: 780px;
+}
+
+.complaint-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 24px;
+  padding: 24px;
+  border-radius: 8px;
+  background-color: var(--beige);
+}
+
+.complaint-form label,
+.field-title {
+  font-weight: 600;
+}
+
+.complaint-form input,
+.complaint-form select,
+.complaint-form textarea {
+  padding: 10px 12px;
+  border: 1px solid var(--sand);
+  border-radius: 6px;
+  background-color: var(--cream);
+  font: inherit;
+}
+
+.upload-box {
+  padding: 12px;
+  border: 1px solid var(--sand);
+  border-radius: 6px;
+  background-color: var(--cream);
+  color: var(--maroon);
+  text-align: center;
+  cursor: pointer;
+}
+
+.upload-box input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.upload-box:focus-within {
+  outline: 2px solid var(--maroon);
+}
+
+.anonymous {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.anonymous small {
+  display: block;
+  font-weight: 400;
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.form-actions button {
+  padding: 10px 20px;
+  border: 1px solid var(--maroon);
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submit-button {
+  background-color: var(--maroon);
+  color: var(--cream);
+}
+
+.cancel-button {
+  background-color: var(--cream);
+  color: var(--maroon);
+}
