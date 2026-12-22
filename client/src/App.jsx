@@ -1,14 +1,17 @@
+import { Routes, Route } from 'react-router'
 import Navbar from './components/Navbar'
-import Hero from './components/Hero'
-import HowItWorks from './components/HowItWorks'
 import Footer from './components/Footer'
+import Home from './pages/Home'
+import Login from './pages/Login'
 
 function App() {
   return (
     <div>
       <Navbar />
-      <Hero />
-      <HowItWorks />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/login" element={<Login />} />
+      </Routes>
       <Footer />
     </div>
   )

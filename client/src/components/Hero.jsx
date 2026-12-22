@@ -1,3 +1,4 @@
+import { Link } from 'react-router'
 import './Hero.css'
 
 function Hero() {
@@ -15,7 +16,7 @@ function Hero() {
       </p>
 
       <div className="hero-buttons">
-        <a href="#login" className="button button-primary">Report an Issue</a>
+        <Link to="/login" className="button button-primary">Report an Issue</Link>
         <a href="#campus-voice" className="button button-secondary">Explore Campus Voice</a>
       </div>
     </section>

@@ -1,15 +1,16 @@
+import { Link } from 'react-router'
 import './Navbar.css'
 
 function Navbar() {
   return (
     <header className="navbar">
-      <a href="#home" className="logo">NAMMA CAMPUS</a>
+      <Link to="/" className="logo">NAMMA CAMPUS</Link>
 
       <nav className="nav-links">
-        <a href="#home">Home</a>
-        <a href="#how-it-works">How It Works</a>
-        <a href="#campus-voice">Campus Voice</a>
-        <a href="#login">Login</a>
+        <Link to="/">Home</Link>
+        <a href="/#how-it-works">How It Works</a>
+        <a href="/#campus-voice">Campus Voice</a>
+        <Link to="/login">Login</Link>
       </nav>
     </header>
   )
