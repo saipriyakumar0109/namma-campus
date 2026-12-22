@@ -7,6 +7,7 @@ import Register from './pages/Register'
 import StudentDashboard from './pages/StudentDashboard'
 import SubmitComplaint from './pages/SubmitComplaint'
 import MyComplaints from './pages/MyComplaints'
+import ComplaintDetails from './pages/ComplaintDetails'
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
         <Route index element={<StudentDashboard />} />
         <Route path="submit" element={<SubmitComplaint />} />
         <Route path="complaints" element={<MyComplaints />} />
+        <Route path="complaints/:id" element={<ComplaintDetails />} />
         <Route path="*" element={<h1>Coming soon</h1>} />
       </Route>
     </Routes>

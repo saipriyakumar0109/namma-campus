@@ -1,0 +1,81 @@
+.back-link {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: var(--maroon);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.detail-card {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--sand);
+  border-radius: 8px;
+  background-color: var(--beige);
+}
+
+.detail-top {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.status-badge {
+  padding: 6px 24px;
+  border: 1px solid var(--maroon);
+  border-radius: 6px;
+  font-weight: 600;
+}
+
+.detail-row {
+  display: flex;
+  gap: 16px;
+}
+
+.detail-row dt {
+  width: 130px;
+  font-weight: 600;
+}
+
+.tracker {
+  display: flex;
+  list-style: none;
+  padding: 16px 0;
+}
+
+.tracker li {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.tracker li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: calc(50% + 18px);
+  width: calc(100% - 36px);
+  height: 2px;
+  background-color: var(--maroon);
+}
+
+.circle {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--maroon);
+  border-radius: 50%;
+}
+
+.tracker .done .circle {
+  background-color: var(--maroon);
+  color: var(--cream);
+}
