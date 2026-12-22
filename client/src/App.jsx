@@ -2,6 +2,7 @@ import { Routes, Route } from 'react-router'
 import PublicLayout from './layouts/PublicLayout'
 import StudentLayout from './layouts/StudentLayout'
 import StaffLayout from './layouts/StaffLayout'
+import AdminLayout from './layouts/AdminLayout'
 import Home from './pages/Home'
 import Login from './pages/Login'
 import Register from './pages/Register'
@@ -13,6 +14,12 @@ import CampusVoice from './pages/CampusVoice'
 import SubmitIdea from './pages/SubmitIdea'
 import StaffHome from './pages/StaffHome'
 import StaffDashboard from './pages/StaffDashboard'
+import AdminDashboard from './pages/AdminDashboard'
+import ManagePeople from './pages/ManagePeople'
+import ManageComplaints from './pages/ManageComplaints'
+import ManageCategories from './pages/ManageCategories'
+import ModerateVoice from './pages/ModerateVoice'
+import Analytics from './pages/Analytics'
 
 function App() {
   return (
@@ -36,6 +43,17 @@ function App() {
       <Route path="/staff" element={<StaffLayout />}>
         <Route index element={<StaffHome />} />
         <Route path="complaints" element={<StaffDashboard />} />
+        <Route path="*" element={<h1>Coming soon</h1>} />
+      </Route>
+
+      <Route path="/admin" element={<AdminLayout />}>
+        <Route index element={<AdminDashboard />} />
+        <Route path="users" element={<ManagePeople key="users" type="students" />} />
+        <Route path="staff" element={<ManagePeople key="staff" type="staff" />} />
+        <Route path="complaints" element={<ManageComplaints />} />
+        <Route path="categories" element={<ManageCategories />} />
+        <Route path="voice" element={<ModerateVoice />} />
+        <Route path="analytics" element={<Analytics />} />
         <Route path="*" element={<h1>Coming soon</h1>} />
       </Route>
     </Routes>

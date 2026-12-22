@@ -1,0 +1,31 @@
+.admin-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.admin-row input,
+.student-home td select {
+  padding: 8px;
+  border: 1px solid var(--maroon);
+  border-radius: 6px;
+  font: inherit;
+}
+
+.admin-button {
+  padding: 8px 14px;
+  border: 1px solid var(--maroon);
+  border-radius: 6px;
+  background-color: var(--cream);
+  color: var(--maroon);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bar {
+  height: 10px;
+  margin: 4px 0 12px;
+  background-color: var(--maroon);
+}
