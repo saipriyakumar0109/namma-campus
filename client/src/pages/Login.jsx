@@ -1,15 +1,34 @@
 import { useState } from 'react'
-import { Link } from 'react-router'
+import { Link, useNavigate } from 'react-router'
 import './Login.css'
 
 function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [message, setMessage] = useState('')
+  const navigate = useNavigate()
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
-    setMessage('Login is not connected yet. We will add it with the backend.')
+
+    try {
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      })
+      const data = await response.json()
+
+      if (!response.ok) {
+        setMessage(data.message)
+        return
+      }
+
+      const homes = { student: '/dashboard', staff: '/staff', admin: '/admin' }
+      navigate(homes[data.role])
+    } catch {
+      setMessage('Could not reach the server. Please try again.')
+    }
   }
 
   return (
@@ -18,22 +37,10 @@ function Login() {
         <h1>Login</h1>
 
         <label htmlFor="email">Email</label>
-        <input
-          id="email"
-          type="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          required
-        />
+        <input id="email" type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
 
         <label htmlFor="password">Password</label>
-        <input
-          id="password"
-          type="password"
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-          required
-        />
+        <input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
 
         <button type="submit">Login</button>
 
