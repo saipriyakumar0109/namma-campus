@@ -3,9 +3,10 @@ import { useNavigate } from 'react-router'
 import './SubmitComplaint.css'
 
 const categories = ['Network', 'Electrical', 'Furniture', 'Classroom Equipment', 'Maintenance', 'Plumbing', 'Cleanliness', 'Canteen', 'New Facility Request']
+const emptyForm = { title: '', category: '', location: '', description: '', anonymous: false }
 
 function SubmitComplaint() {
-  const [form, setForm] = useState({ title: '', category: '', location: '', description: '', anonymous: false })
+  const [form, setForm] = useState(emptyForm)
   const [image, setImage] = useState(null)
   const [message, setMessage] = useState('')
   const navigate = useNavigate()
@@ -29,9 +30,27 @@ function SubmitComplaint() {
     setImage(file || null)
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
-    setMessage('The form works. Saving complaints will be added with the backend.')
+    const formElement = event.target
+
+    try {
+      const response = await fetch('/api/complaints', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      const data = await response.json()
+      setMessage(data.message)
+
+      if (response.ok) {
+        setForm(emptyForm)
+        setImage(null)
+        formElement.reset()
+      }
+    } catch {
+      setMessage('Could not reach the server. Please try again.')
+    }
   }
 
   return (
@@ -41,7 +60,7 @@ function SubmitComplaint() {
 
       <form className="complaint-form" onSubmit={handleSubmit}>
         <label htmlFor="title">Complaint Title</label>
-        <input id="title" name="title" value={form.title} onChange={handleChange} placeholder="Enter a short title for your complaint" required />
+        <input id="title" name="title" maxLength="150" value={form.title} onChange={handleChange} placeholder="Enter a short title for your complaint" required />
 
         <label htmlFor="category">Select Category</label>
         <select id="category" name="category" value={form.category} onChange={handleChange} required>
@@ -52,10 +71,10 @@ function SubmitComplaint() {
         </select>
 
         <label htmlFor="location">Where is the issue?</label>
-        <input id="location" name="location" value={form.location} onChange={handleChange} placeholder="Example: Classroom 201, Block A" required />
+        <input id="location" name="location" maxLength="150" value={form.location} onChange={handleChange} placeholder="Example: Classroom 201, Block A" required />
 
         <label htmlFor="description">Describe the Issue</label>
-        <textarea id="description" name="description" rows="4" value={form.description} onChange={handleChange} placeholder="Explain the problem in detail..." required />
+        <textarea id="description" name="description" rows="4" maxLength="2000" value={form.description} onChange={handleChange} placeholder="Explain the problem in detail..." required />
 
         <span className="field-title">Attach an Image (Optional)</span>
         <label className="upload-box">

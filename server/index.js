@@ -1,12 +1,16 @@
 import express from 'express'
 import bcrypt from 'bcryptjs'
+import jwt from 'jsonwebtoken'
 import pool from './db.js'
 import session from './session.js'
+import complaints from './complaints.js'
 
 const app = express()
 const PORT = 5000
 
 app.use(express.json())
+app.use(session)
+app.use(complaints)
 
 app.get('/api/health', (req, res) => {
   res.json({ message: 'Namma Campus server is running' })
@@ -41,6 +45,38 @@ app.post('/api/auth/register', async (req, res) => {
       return res.status(409).json({ message: 'This email is already registered.' })
     }
 
+    console.error(error.message)
+    res.status(500).json({ message: 'Something went wrong. Please try again.' })
+  }
+})
+
+app.post('/api/auth/login', async (req, res) => {
+  const { email, password } = req.body || {}
+
+  if (typeof email !== 'string' || typeof password !== 'string') {
+    return res.status(400).json({ message: 'Enter your email and password.' })
+  }
+
+  try {
+    const result = await pool.query('SELECT * FROM users WHERE email = $1', [email.trim().toLowerCase()])
+    const user = result.rows[0]
+    const correct = user && (await bcrypt.compare(password, user.password_hash))
+
+    if (!correct || !user.is_active) {
+      return res.status(401).json({ message: 'Incorrect email or password.' })
+    }
+
+    const token = jwt.sign({ id: user.id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '2h' })
+
+    res.cookie('token', token, {
+      httpOnly: true,
+      sameSite: 'lax',
+      secure: process.env.NODE_ENV === 'production',
+      maxAge: 2 * 60 * 60 * 1000,
+    })
+
+    res.json({ role: user.role })
+  } catch (error) {
     console.error(error.message)
     res.status(500).json({ message: 'Something went wrong. Please try again.' })
   }
