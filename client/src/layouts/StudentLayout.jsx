@@ -1,5 +1,7 @@
 import { Link, NavLink, Outlet } from 'react-router'
 import './StudentLayout.css'
+import Protected from '../components/Protected'
+import LogoutButton from '../components/LogoutButton'
 
 function StudentLayout() {
   return (

@@ -60,3 +60,12 @@
     padding: 16px;
   }
 }
+.logout-button {
+  border: none;
+  background: none;
+  color: var(--dark-maroon);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}

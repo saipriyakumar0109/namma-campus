@@ -1,5 +1,7 @@
 import { useEffect } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router'
+import Protected from '../components/Protected'
+import LogoutButton from '../components/LogoutButton'
 import './StudentLayout.css'
 
 function StaffLayout() {
@@ -14,20 +16,22 @@ function StaffLayout() {
   }, [location])
 
   return (
-    <div className="dashboard">
-      <aside className="sidebar">
-        <Link to="/" className="sidebar-logo">NAMMA CAMPUS</Link>
-        <NavLink to="/staff" end>Dashboard</NavLink>
-        <Link to="/staff/complaints">Assigned Complaints</Link>
-        <Link to="/staff/complaints#update">Update Complaint Status</Link>
-        <NavLink to="/staff/profile">My Profile</NavLink>
-        <Link to="/login">Log Out</Link>
-      </aside>
+    <Protected role="staff">
+      <div className="dashboard">
+        <aside className="sidebar">
+          <Link to="/" className="sidebar-logo">NAMMA CAMPUS</Link>
+          <NavLink to="/staff" end>Dashboard</NavLink>
+          <Link to="/staff/complaints">Assigned Complaints</Link>
+          <Link to="/staff/complaints#update">Update Complaint Status</Link>
+          <NavLink to="/staff/profile">My Profile</NavLink>
+          <LogoutButton />
+        </aside>
 
-      <main className="dashboard-content">
-        <Outlet />
-      </main>
-    </div>
+        <main className="dashboard-content">
+          <Outlet />
+        </main>
+      </div>
+    </Protected>
   )
 }
 
