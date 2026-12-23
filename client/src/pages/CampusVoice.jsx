@@ -1,31 +1,32 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import ideas from '../data/ideas'
 import './StudentDashboard.css'
 import './CampusVoice.css'
 
 const filters = ['All Ideas', 'Popular', 'Recent', 'Most Supported']
 
 function CampusVoice() {
+  const [ideas, setIdeas] = useState([])
   const [filter, setFilter] = useState('All Ideas')
-  const [supported, setSupported] = useState([])
 
-  function toggleSupport(id) {
-    if (supported.includes(id)) {
-      setSupported(supported.filter((item) => item !== id))
-    } else {
-      setSupported([...supported, id])
-    }
+  async function load() {
+    const res = await fetch('/api/ideas')
+    if (res.ok) setIdeas(await res.json())
   }
 
-  let list = ideas.map((idea) => ({
-    ...idea,
-    total: idea.votes + (supported.includes(idea.id) ? 1 : 0),
-  }))
+  useEffect(() => {
+    load()
+  }, [])
 
-  if (filter === 'Popular') list = list.filter((idea) => idea.total >= 20)
+  async function toggleSupport(id) {
+    await fetch(`/api/ideas/${id}/support`, { method: 'POST' })
+    load()
+  }
+
+  let list = [...ideas]
+  if (filter === 'Popular') list = list.filter((idea) => idea.votes >= 20)
   if (filter === 'Recent') list.sort((a, b) => b.date.localeCompare(a.date))
-  if (filter === 'Most Supported') list.sort((a, b) => b.total - a.total)
+  if (filter === 'Most Supported') list.sort((a, b) => b.votes - a.votes)
 
   return (
     <div className="student-home">
@@ -47,17 +48,19 @@ function CampusVoice() {
         ))}
       </div>
 
+      {list.length === 0 && <p>No ideas here yet.</p>}
+
       {list.map((idea) => (
         <div className="idea-card" key={idea.id}>
           <div>
             <h3>{idea.title}</h3>
             <p>{idea.text}</p>
-            <strong>{idea.category} · {idea.total} votes</strong>
+            <strong>{idea.category} · {idea.votes} votes</strong>
           </div>
           <div className="idea-side">
-            <span>{idea.total >= 20 ? 'Popular' : ''}</span>
-            <button aria-pressed={supported.includes(idea.id)} onClick={() => toggleSupport(idea.id)}>
-              {supported.includes(idea.id) ? 'Supported ✓' : 'Support ↑'}
+            <span>{idea.votes >= 20 ? 'Popular' : ''}</span>
+            <button aria-pressed={idea.supported} onClick={() => toggleSupport(idea.id)}>
+              {idea.supported ? 'Supported ✓' : 'Support ↑'}
             </button>
           </div>
         </div>

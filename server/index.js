@@ -7,12 +7,14 @@ import complaints from './complaints.js'
 import staff from './staff.js'
 import admin from './admin.js'
 import categories from './categories.js'
+import voice from './voice.js'
 
 const app = express()
 const PORT = 5000
 
 app.use(express.json())
 app.use(session)
+app.use(voice)
 app.use(complaints)
 app.use(staff)
 app.use(admin)

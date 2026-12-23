@@ -14,9 +14,20 @@ function SubmitIdea() {
     setForm({ ...form, [name]: type === 'checkbox' ? checked : value })
   }
 
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault()
-    setMessage('The form works. Saving ideas will be added with the backend.')
+
+    try {
+      const res = await fetch('/api/ideas', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      if (res.ok) return navigate('/dashboard/voice')
+      setMessage((await res.json()).message)
+    } catch {
+      setMessage('Could not reach the server. Please try again.')
+    }
   }
 
   return (
@@ -26,7 +37,7 @@ function SubmitIdea() {
 
       <form className="complaint-form" onSubmit={handleSubmit}>
         <label htmlFor="title">Idea Title</label>
-        <input id="title" name="title" value={form.title} onChange={handleChange} placeholder="Give your idea a short title" required />
+        <input id="title" name="title" maxLength="150" value={form.title} onChange={handleChange} placeholder="Give your idea a short title" required />
 
         <label htmlFor="category">Select Category</label>
         <select id="category" name="category" value={form.category} onChange={handleChange} required>
@@ -37,10 +48,10 @@ function SubmitIdea() {
         </select>
 
         <label htmlFor="description">Describe Your Idea</label>
-        <textarea id="description" name="description" rows="5" value={form.description} onChange={handleChange} placeholder="Explain your suggestion and how it could improve campus life..." required />
+        <textarea id="description" name="description" rows="5" maxLength="2000" value={form.description} onChange={handleChange} placeholder="Explain your suggestion and how it could improve campus life..." required />
 
         <label htmlFor="benefit">Expected Benefit</label>
-        <textarea id="benefit" name="benefit" rows="2" value={form.benefit} onChange={handleChange} placeholder="What positive change could this idea bring?" required />
+        <textarea id="benefit" name="benefit" rows="2" maxLength="500" value={form.benefit} onChange={handleChange} placeholder="What positive change could this idea bring?" required />
 
         <label className="anonymous">
           <input type="checkbox" name="anonymous" checked={form.anonymous} onChange={handleChange} />
