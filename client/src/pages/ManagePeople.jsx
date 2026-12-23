@@ -1,25 +1,43 @@
-import { useState } from 'react'
-import { students, staffMembers } from '../data/people'
+import { useEffect, useState } from 'react'
 import './StudentDashboard.css'
 import './Admin.css'
 
+const emptyForm = { name: '', email: '', password: '' }
+
 function ManagePeople({ type }) {
   const isStaff = type === 'staff'
-  const [people, setPeople] = useState(isStaff ? staffMembers : students)
-  const [name, setName] = useState('')
-  const [email, setEmail] = useState('')
+  const url = `/api/admin/users?role=${isStaff ? 'staff' : 'student'}`
+  const [people, setPeople] = useState([])
+  const [form, setForm] = useState(emptyForm)
+  const [message, setMessage] = useState('')
 
-  function addStaff(event) {
+  async function load() {
+    const res = await fetch(url)
+    if (res.ok) setPeople(await res.json())
+  }
+
+  useEffect(() => {
+    load()
+  }, [])
+
+  async function send(path, method, body) {
+    const res = await fetch(path, {
+      method,
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    })
+    const data = await res.json()
+    setMessage(data.message)
+    load()
+    return res.ok
+  }
+
+  async function addStaff(event) {
     event.preventDefault()
-    if (!name.trim() || people.some((p) => p.email === email)) return
-    setPeople([...people, { id: Date.now(), name, email, active: true }])
-    setName('')
-    setEmail('')
+    if (await send('/api/admin/staff', 'POST', form)) setForm(emptyForm)
   }
 
-  function toggle(id) {
-    setPeople(people.map((p) => (p.id === id ? { ...p, active: !p.active } : p)))
-  }
+  const change = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
   return (
     <div className="student-home">
@@ -27,11 +45,14 @@ function ManagePeople({ type }) {
 
       {isStaff && (
         <form className="admin-row" onSubmit={addStaff}>
-          <input aria-label="Staff name" placeholder="Name" value={name} onChange={(e) => setName(e.target.value)} required />
-          <input aria-label="Staff email" type="email" placeholder="Email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          <input name="name" aria-label="Staff name" placeholder="Name" value={form.name} onChange={change} required />
+          <input name="email" aria-label="Staff email" type="email" placeholder="Email" value={form.email} onChange={change} required />
+          <input name="password" aria-label="Temporary password" type="password" placeholder="Temporary password" minLength="8" autoComplete="new-password" value={form.password} onChange={change} required />
           <button className="admin-button">Add Staff</button>
         </form>
       )}
+
+      {message && <p>{message}</p>}
 
       <div className="table-box">
         <table>
@@ -42,7 +63,11 @@ function ManagePeople({ type }) {
                 <td>{p.name}</td>
                 <td>{p.email}</td>
                 <td>{p.active ? 'Active' : 'Inactive'}</td>
-                <td><button className="admin-button" onClick={() => toggle(p.id)}>{p.active ? 'Deactivate' : 'Activate'}</button></td>
+                <td>
+                  <button className="admin-button" onClick={() => send(`/api/admin/users/${p.id}`, 'PATCH', { active: !p.active })}>
+                    {p.active ? 'Deactivate' : 'Activate'}
+                  </button>
+                </td>
               </tr>
             ))}
           </tbody>

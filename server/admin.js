@@ -2,6 +2,7 @@ import { Router } from 'express'
 import pool from './db.js'
 import { requireRole } from './auth.js'
 import { toComplaint } from './complaints.js'
+import bcrypt from 'bcryptjs'
 
 const router = Router()
 
@@ -33,6 +34,45 @@ router.patch('/api/admin/complaints/:id', requireRole('admin'), async (req, res)
   await pool.query(
     'UPDATE complaints SET assigned_to = $1, priority = $2, updated_at = NOW() WHERE id = $3',
     [assignedTo, priority, Number(req.params.id) || 0]
+  )
+  res.json({ message: 'Saved.' })
+})
+
+router.get('/api/admin/users', requireRole('admin'), async (req, res) => {
+  const role = req.query.role === 'staff' ? 'staff' : 'student'
+  const result = await pool.query(
+    'SELECT id, name, email, is_active AS active FROM users WHERE role = $1 ORDER BY name',
+    [role]
+  )
+  res.json(result.rows)
+})
+
+router.post('/api/admin/staff', requireRole('admin'), async (req, res) => {
+  const { name, email, password } = req.body || {}
+
+  if (typeof name !== 'string' || !name.trim() || name.length > 100 ||
+      typeof email !== 'string' || !email.includes('@') || email.length > 255 ||
+      typeof password !== 'string' || password.length < 8 || password.length > 72) {
+    return res.status(400).json({ message: 'Enter a name, email and password (8 to 72 characters).' })
+  }
+
+  try {
+    const hash = await bcrypt.hash(password, 10)
+    await pool.query(
+      "INSERT INTO users (name, email, password_hash, role) VALUES ($1, $2, $3, 'staff')",
+      [name.trim(), email.trim().toLowerCase(), hash]
+    )
+    res.status(201).json({ message: 'Staff account created.' })
+  } catch (error) {
+    const taken = error.code === '23505'
+    res.status(taken ? 409 : 500).json({ message: taken ? 'This email is already registered.' : 'Could not create the account.' })
+  }
+})
+
+router.patch('/api/admin/users/:id', requireRole('admin'), async (req, res) => {
+  await pool.query(
+    "UPDATE users SET is_active = $1 WHERE id = $2 AND role <> 'admin'",
+    [req.body?.active === true, Number(req.params.id) || 0]
   )
   res.json({ message: 'Saved.' })
 })
