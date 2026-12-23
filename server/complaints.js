@@ -6,6 +6,23 @@ const router = Router()
 
 const categories = ['Network', 'Electrical', 'Furniture', 'Classroom Equipment', 'Maintenance', 'Plumbing', 'Cleanliness', 'Canteen', 'New Facility Request']
 
+const formatDate = (value) =>
+  value.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })
+
+const toComplaint = (row) => ({
+  id: row.id,
+  code: `NC-${row.created_at.getFullYear()}-${String(row.id).padStart(3, '0')}`,
+  title: row.title,
+  category: row.category,
+  location: row.location,
+  description: row.description,
+  status: row.status,
+  priority: row.priority,
+  update: row.latest_update,
+  date: formatDate(row.created_at),
+  updatedOn: formatDate(row.updated_at),
+})
+
 router.post('/api/complaints', requireRole('student'), async (req, res) => {
   const { title, category, location, description, anonymous } = req.body || {}
   const valid = (text, max) => typeof text === 'string' && text.trim() && text.length <= max
@@ -25,6 +42,18 @@ router.post('/api/complaints', requireRole('student'), async (req, res) => {
     console.error(error.message)
     res.status(500).json({ message: 'Could not save your complaint.' })
   }
+})
+
+router.get('/api/complaints/mine', requireRole('student'), async (req, res) => {
+  const result = await pool.query('SELECT * FROM complaints WHERE user_id = $1 ORDER BY created_at DESC', [req.user.id])
+  res.json(result.rows.map(toComplaint))
+})
+
+router.get('/api/complaints/:id', requireRole('student'), async (req, res) => {
+  const result = await pool.query('SELECT * FROM complaints WHERE id = $1 AND user_id = $2', [Number(req.params.id) || 0, req.user.id])
+
+  if (!result.rows[0]) return res.status(404).json({ message: 'Complaint not found.' })
+  res.json(toComplaint(result.rows[0]))
 })
 
 export default router

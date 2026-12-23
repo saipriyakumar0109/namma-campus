@@ -1,5 +1,5 @@
 import { Link, useParams } from 'react-router'
-import complaints from '../data/complaints'
+import { useEffect, useState } from 'react'
 import './StudentDashboard.css'
 import './ComplaintDetails.css'
 
@@ -8,7 +8,16 @@ const completed = { Pending: 1, 'Under Review': 2, 'In Progress': 3, Resolved: 4
 
 function ComplaintDetails() {
   const { id } = useParams()
-  const complaint = complaints.find((c) => c.id === Number(id))
+    const [complaint, setComplaint] = useState(undefined)
+
+  useEffect(() => {
+    fetch(`/api/complaints/${id}`)
+      .then((res) => (res.ok ? res.json() : null))
+      .then(setComplaint)
+      .catch(() => setComplaint(null))
+  }, [id])
+
+  if (complaint === undefined) return <p>Loading...</p>
 
   if (!complaint) {
     return <h1>Complaint not found</h1>

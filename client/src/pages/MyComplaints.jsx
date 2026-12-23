@@ -1,12 +1,21 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import complaints from '../data/complaints'
+
 import './StudentDashboard.css'
 import './MyComplaints.css'
 
 function MyComplaints() {
   const [search, setSearch] = useState('')
   const [status, setStatus] = useState('All')
+
+    const [complaints, setComplaints] = useState([])
+
+  useEffect(() => {
+    fetch('/api/complaints/mine')
+      .then((res) => (res.ok ? res.json() : []))
+      .then(setComplaints)
+      .catch(() => setComplaints([]))
+  }, [])
 
   const filtered = complaints.filter(
     (c) =>
