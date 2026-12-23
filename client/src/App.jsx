@@ -20,6 +20,7 @@ import ManageComplaints from './pages/ManageComplaints'
 import ManageCategories from './pages/ManageCategories'
 import ModerateVoice from './pages/ModerateVoice'
 import Analytics from './pages/Analytics'
+import Profile from './pages/Profile'
 
 function App() {
   return (
@@ -37,12 +38,14 @@ function App() {
         <Route path="complaints/:id" element={<ComplaintDetails />} />
         <Route path="voice" element={<CampusVoice />} />
         <Route path="voice/new" element={<SubmitIdea />} />
+        <Route path="profile" element={<Profile />} />
         <Route path="*" element={<h1>Coming soon</h1>} />
       </Route>
 
       <Route path="/staff" element={<StaffLayout />}>
         <Route index element={<StaffHome />} />
         <Route path="complaints" element={<StaffDashboard />} />
+        <Route path="profile" element={<Profile />} />
         <Route path="*" element={<h1>Coming soon</h1>} />
       </Route>
 

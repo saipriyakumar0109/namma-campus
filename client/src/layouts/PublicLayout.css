@@ -7,3 +7,13 @@
 .public-content {
   flex: 1;
 }
+.public-content .hero,
+.public-content .how {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.public-content .how .cards {
+  max-width: none;
+}
