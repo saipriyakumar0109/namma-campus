@@ -1,15 +1,23 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import complaints from '../data/complaints'
 import './StudentDashboard.css'
 
 function StudentDashboard() {
-  const inProgress = complaints.filter((c) => c.status === 'In Progress').length
-  const resolved = complaints.filter((c) => c.status === 'Resolved').length
+  const [complaints, setComplaints] = useState([])
+
+  useEffect(() => {
+    fetch('/api/complaints/mine')
+      .then((res) => (res.ok ? res.json() : []))
+      .then(setComplaints)
+      .catch(() => setComplaints([]))
+  }, [])
+
+  const count = (status) => complaints.filter((c) => c.status === status).length
 
   const stats = [
     { label: 'Total Complaints', value: complaints.length },
-    { label: 'In Progress', value: inProgress },
-    { label: 'Resolved', value: resolved },
+    { label: 'In Progress', value: count('In Progress') },
+    { label: 'Resolved', value: count('Resolved') },
   ]
 
   return (
@@ -52,6 +60,11 @@ function StudentDashboard() {
                 <td>{c.status}</td>
               </tr>
             ))}
+            {complaints.length === 0 && (
+              <tr>
+                <td colSpan="4">No complaints yet.</td>
+              </tr>
+            )}
           </tbody>
         </table>
       </div>
