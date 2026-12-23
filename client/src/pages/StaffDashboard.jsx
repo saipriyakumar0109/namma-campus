@@ -1,14 +1,22 @@
-import { useState } from 'react'
-import data from '../data/complaints'
+import { useEffect, useState } from 'react'
 import './StudentDashboard.css'
 import './StaffDashboard.css'
 
 function StaffDashboard() {
-  const [complaints, setComplaints] = useState(data)
-  const [selectedId, setSelectedId] = useState(data[0].id)
-  const [status, setStatus] = useState(data[0].status)
+  const [complaints, setComplaints] = useState([])
+  const [selectedId, setSelectedId] = useState(null)
+  const [status, setStatus] = useState('Pending')
   const [note, setNote] = useState('')
   const [message, setMessage] = useState('')
+
+  async function load() {
+    const res = await fetch('/api/staff/complaints')
+    if (res.ok) setComplaints(await res.json())
+  }
+
+  useEffect(() => {
+    load()
+  }, [])
 
   const selected = complaints.find((c) => c.id === selectedId)
   const count = (value) => complaints.filter((c) => c.status === value).length
@@ -20,17 +28,20 @@ function StaffDashboard() {
     setMessage('')
   }
 
-  function handleSave(event) {
+  async function handleSave(event) {
     event.preventDefault()
-    const today = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })
+    const res = await fetch(`/api/staff/complaints/${selectedId}`, {
+      method: 'PATCH',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ status, note }),
+    })
+    const data = await res.json()
+    setMessage(data.message)
 
-    setComplaints(
-      complaints.map((c) =>
-        c.id === selectedId ? { ...c, status, update: note || c.update, updatedOn: today } : c
-      )
-    )
-    setNote('')
-    setMessage('Updated on this screen only. It will be saved once we add the backend.')
+    if (res.ok) {
+      setNote('')
+      load()
+    }
   }
 
   return (
@@ -61,30 +72,38 @@ function StaffDashboard() {
                 <td><button className="table-button" onClick={() => selectComplaint(c)}>View</button></td>
               </tr>
             ))}
+            {complaints.length === 0 && (
+              <tr><td colSpan="6">No complaints assigned yet.</td></tr>
+            )}
           </tbody>
         </table>
       </div>
 
       <h2 id="update">Update Complaint Status</h2>
-      <form className="update-form" onSubmit={handleSave}>
-        <strong>Selected Complaint: {selected.title} ({selected.code})</strong>
-        <p>{selected.description}</p>
-        <p>Latest update: {selected.update}</p>
+      {!selected && <p>Click View on a complaint to update it.</p>}
+      {selected && (
+        <form className="update-form" onSubmit={handleSave}>
+          <strong>Selected Complaint: {selected.title} ({selected.code})</strong>
+          <p>Reported by: {selected.reporter}</p>
+          <p>Location: {selected.location}</p>
+          <p>{selected.description}</p>
+          <p>Latest update: {selected.update}</p>
 
-        <label htmlFor="status">Update Status</label>
-        <select id="status" value={status} onChange={(e) => setStatus(e.target.value)}>
-          <option>Pending</option>
-          <option>Under Review</option>
-          <option>In Progress</option>
-          <option>Resolved</option>
-        </select>
+          <label htmlFor="status">Update Status</label>
+          <select id="status" value={status} onChange={(e) => setStatus(e.target.value)}>
+            <option>Pending</option>
+            <option>Under Review</option>
+            <option>In Progress</option>
+            <option>Resolved</option>
+          </select>
 
-        <label htmlFor="note">Resolution Notes</label>
-        <textarea id="note" rows="3" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Add an update or describe the action taken..." />
+          <label htmlFor="note">Resolution Notes</label>
+          <textarea id="note" rows="3" maxLength="1000" value={note} onChange={(e) => setNote(e.target.value)} placeholder="Add an update or describe the action taken..." />
 
-        <button type="submit" className="dash-button">Save Update</button>
-        {message && <p>{message}</p>}
-      </form>
+          <button type="submit" className="dash-button">Save Update</button>
+          {message && <p>{message}</p>}
+        </form>
+      )}
     </div>
   )
 }

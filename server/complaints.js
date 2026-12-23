@@ -9,7 +9,7 @@ const categories = ['Network', 'Electrical', 'Furniture', 'Classroom Equipment',
 const formatDate = (value) =>
   value.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })
 
-const toComplaint = (row) => ({
+export const toComplaint = (row) => ({
   id: row.id,
   code: `NC-${row.created_at.getFullYear()}-${String(row.id).padStart(3, '0')}`,
   title: row.title,

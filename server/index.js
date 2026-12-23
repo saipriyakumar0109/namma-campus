@@ -4,6 +4,7 @@ import jwt from 'jsonwebtoken'
 import pool from './db.js'
 import session from './session.js'
 import complaints from './complaints.js'
+import staff from './staff.js'
 
 const app = express()
 const PORT = 5000
@@ -11,6 +12,7 @@ const PORT = 5000
 app.use(express.json())
 app.use(session)
 app.use(complaints)
+app.use(staff)
 
 app.get('/api/health', (req, res) => {
   res.json({ message: 'Namma Campus server is running' })

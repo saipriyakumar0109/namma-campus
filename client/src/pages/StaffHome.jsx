@@ -1,8 +1,17 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import complaints from '../data/complaints'
 import './StudentDashboard.css'
 
 function StaffHome() {
+  const [complaints, setComplaints] = useState([])
+
+  useEffect(() => {
+    fetch('/api/staff/complaints')
+      .then((res) => (res.ok ? res.json() : []))
+      .then(setComplaints)
+      .catch(() => setComplaints([]))
+  }, [])
+
   const count = (status) => complaints.filter((c) => c.status === status).length
 
   return (
@@ -30,12 +39,15 @@ function StaffHome() {
             </tr>
           </thead>
           <tbody>
-            {complaints.map((c) => (
+            {complaints.slice(0, 3).map((c) => (
               <tr key={c.id}>
                 <td>{c.title}</td><td>{c.category}</td><td>{c.date}</td>
                 <td>{c.priority}</td><td>{c.status}</td>
               </tr>
             ))}
+            {complaints.length === 0 && (
+              <tr><td colSpan="5">No complaints assigned yet.</td></tr>
+            )}
           </tbody>
         </table>
       </div>
