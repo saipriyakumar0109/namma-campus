@@ -1,19 +1,26 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
-import complaints from '../data/complaints'
-import ideas from '../data/ideas'
 import './StudentDashboard.css'
 
 function AdminDashboard() {
+  const [data, setData] = useState({ complaints: [], staff: [] })
+
+  useEffect(() => {
+    fetch('/api/admin/complaints')
+      .then((res) => (res.ok ? res.json() : { complaints: [], staff: [] }))
+      .then(setData)
+  }, [])
+
   const stats = [
-    { label: 'Total Complaints', value: complaints.length },
-    { label: 'Not Yet Resolved', value: complaints.filter((c) => c.status !== 'Resolved').length },
-    { label: 'Campus Voice Ideas', value: ideas.length },
+    { label: 'Total Complaints', value: data.complaints.length },
+    { label: 'Not Yet Resolved', value: data.complaints.filter((c) => c.status !== 'Resolved').length },
+    { label: 'Active Staff', value: data.staff.length },
   ]
 
   return (
     <div className="student-home">
       <h1>Admin Dashboard</h1>
-      <p>Overview of complaints and ideas (sample data).</p>
+      <p>Overview of campus complaints.</p>
 
       <div className="stats">
         {stats.map((stat) => (

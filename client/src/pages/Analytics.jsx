@@ -1,8 +1,16 @@
-import complaints from '../data/complaints'
+import { useEffect, useState } from 'react'
 import './StudentDashboard.css'
 import './Admin.css'
 
 function Analytics() {
+  const [complaints, setComplaints] = useState([])
+
+  useEffect(() => {
+    fetch('/api/admin/complaints')
+      .then((res) => (res.ok ? res.json() : { complaints: [] }))
+      .then((data) => setComplaints(data.complaints))
+  }, [])
+
   return (
     <div className="student-home">
       <h1>Analytics</h1>
