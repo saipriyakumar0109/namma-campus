@@ -6,6 +6,7 @@ import session from './session.js'
 import complaints from './complaints.js'
 import staff from './staff.js'
 import admin from './admin.js'
+import categories from './categories.js'
 
 const app = express()
 const PORT = 5000
@@ -15,6 +16,7 @@ app.use(session)
 app.use(complaints)
 app.use(staff)
 app.use(admin)
+app.use(categories)
 
 app.get('/api/health', (req, res) => {
   res.json({ message: 'Namma Campus server is running' })

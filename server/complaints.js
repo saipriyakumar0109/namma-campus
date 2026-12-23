@@ -4,8 +4,6 @@ import { requireRole } from './auth.js'
 
 const router = Router()
 
-const categories = ['Network', 'Electrical', 'Furniture', 'Classroom Equipment', 'Maintenance', 'Plumbing', 'Cleanliness', 'Canteen', 'New Facility Request']
-
 const formatDate = (value) =>
   value.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' })
 
@@ -27,11 +25,14 @@ router.post('/api/complaints', requireRole('student'), async (req, res) => {
   const { title, category, location, description, anonymous } = req.body || {}
   const valid = (text, max) => typeof text === 'string' && text.trim() && text.length <= max
 
-  if (!valid(title, 150) || !valid(location, 150) || !valid(description, 2000) || !categories.includes(category)) {
+  if (!valid(title, 150) || !valid(location, 150) || !valid(description, 2000) || !valid(category, 50)) {
     return res.status(400).json({ message: 'Please fill in all the fields correctly.' })
   }
 
   try {
+    const found = await pool.query('SELECT 1 FROM categories WHERE name = $1', [category])
+    if (!found.rows[0]) return res.status(400).json({ message: 'Choose a valid category.' })
+
     const result = await pool.query(
       `INSERT INTO complaints (user_id, title, category, location, description, is_anonymous)
        VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,

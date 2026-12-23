@@ -1,38 +1,29 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router'
 import './SubmitComplaint.css'
 
-const categories = ['Network', 'Electrical', 'Furniture', 'Classroom Equipment', 'Maintenance', 'Plumbing', 'Cleanliness', 'Canteen', 'New Facility Request']
 const emptyForm = { title: '', category: '', location: '', description: '', anonymous: false }
 
 function SubmitComplaint() {
+  const [categories, setCategories] = useState([])
   const [form, setForm] = useState(emptyForm)
-  const [image, setImage] = useState(null)
   const [message, setMessage] = useState('')
   const navigate = useNavigate()
+
+  useEffect(() => {
+    fetch('/api/categories')
+      .then((res) => (res.ok ? res.json() : []))
+      .then(setCategories)
+      .catch(() => setMessage('Could not load categories.'))
+  }, [])
 
   function handleChange(event) {
     const { name, value, type, checked } = event.target
     setForm({ ...form, [name]: type === 'checkbox' ? checked : value })
   }
 
-  function handleImage(event) {
-    const file = event.target.files[0]
-
-    if (file && (!file.type.startsWith('image/') || file.size > 5 * 1024 * 1024)) {
-      setMessage('Please choose an image smaller than 5 MB.')
-      setImage(null)
-      event.target.value = ''
-      return
-    }
-
-    setMessage('')
-    setImage(file || null)
-  }
-
   async function handleSubmit(event) {
     event.preventDefault()
-    const formElement = event.target
 
     try {
       const response = await fetch('/api/complaints', {
@@ -42,12 +33,7 @@ function SubmitComplaint() {
       })
       const data = await response.json()
       setMessage(data.message)
-
-      if (response.ok) {
-        setForm(emptyForm)
-        setImage(null)
-        formElement.reset()
-      }
+      if (response.ok) setForm(emptyForm)
     } catch {
       setMessage('Could not reach the server. Please try again.')
     }
@@ -65,8 +51,8 @@ function SubmitComplaint() {
         <label htmlFor="category">Select Category</label>
         <select id="category" name="category" value={form.category} onChange={handleChange} required>
           <option value="">Choose a category</option>
-          {categories.map((category) => (
-            <option key={category} value={category}>{category}</option>
+          {categories.map((c) => (
+            <option key={c.id} value={c.name}>{c.name}</option>
           ))}
         </select>
 
@@ -75,12 +61,6 @@ function SubmitComplaint() {
 
         <label htmlFor="description">Describe the Issue</label>
         <textarea id="description" name="description" rows="4" maxLength="2000" value={form.description} onChange={handleChange} placeholder="Explain the problem in detail..." required />
-
-        <span className="field-title">Attach an Image (Optional)</span>
-        <label className="upload-box">
-          {image ? image.name : '+ Click to upload an image'}
-          <input type="file" accept="image/*" onChange={handleImage} />
-        </label>
 
         <label className="anonymous">
           <input type="checkbox" name="anonymous" checked={form.anonymous} onChange={handleChange} />
