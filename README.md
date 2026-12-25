@@ -6,6 +6,23 @@ A full-stack campus issue reporting and student engagement platform.
 
 > An independent portfolio prototype. It is not an official college application and is not used on any campus.
 
+## Screenshots
+
+### Landing page
+![Landing page](screenshots/landing.png)
+
+### Student dashboard
+![Student dashboard](screenshots/student-dashboard.png)
+
+### Complaint tracking
+![Complaint details with progress tracker](screenshots/complaint-details.png)
+
+### Staff complaint management
+![Staff complaint management](screenshots/staff.png)
+
+### Campus Voice
+![Campus Voice](screenshots/campus-voice.png)
+
 ## Features
 
 **Students**
