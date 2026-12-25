@@ -1,5 +1,5 @@
-import { Link, useParams } from 'react-router'
 import { useEffect, useState } from 'react'
+import { Link, useParams } from 'react-router'
 import './StudentDashboard.css'
 import './ComplaintDetails.css'
 
@@ -8,7 +8,7 @@ const completed = { Pending: 1, 'Under Review': 2, 'In Progress': 3, Resolved: 4
 
 function ComplaintDetails() {
   const { id } = useParams()
-    const [complaint, setComplaint] = useState(undefined)
+  const [complaint, setComplaint] = useState(undefined)
 
   useEffect(() => {
     fetch(`/api/complaints/${id}`)
@@ -18,10 +18,7 @@ function ComplaintDetails() {
   }, [id])
 
   if (complaint === undefined) return <p>Loading...</p>
-
-  if (!complaint) {
-    return <h1>Complaint not found</h1>
-  }
+  if (!complaint) return <h1>Complaint not found</h1>
 
   const details = [
     ['Complaint ID', complaint.code],
@@ -54,6 +51,7 @@ function ComplaintDetails() {
 
       <h2>Description</h2>
       <div className="detail-card">{complaint.description}</div>
+      {complaint.imageUrl && <img src={complaint.imageUrl} alt="Attached evidence" style={{ maxWidth: '100%', marginTop: 16 }} />}
 
       <h2>Complaint Progress</h2>
       <ol className="tracker">

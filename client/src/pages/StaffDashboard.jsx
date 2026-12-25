@@ -87,6 +87,7 @@ function StaffDashboard() {
           <p>Reported by: {selected.reporter}</p>
           <p>Location: {selected.location}</p>
           <p>{selected.description}</p>
+          {selected.imageUrl && <img src={selected.imageUrl} alt="Attached evidence" style={{ maxWidth: '100%' }} />}
           <p>Latest update: {selected.update}</p>
 
           <label htmlFor="status">Update Status</label>

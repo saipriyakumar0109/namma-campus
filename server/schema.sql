@@ -33,3 +33,4 @@ CREATE TABLE categories (
 INSERT INTO categories (name) VALUES
   ('Network'), ('Electrical'), ('Furniture'), ('Classroom Equipment'),
   ('Maintenance'), ('Plumbing'), ('Cleanliness'), ('Canteen'), ('New Facility Request');
+  ALTER TABLE complaints ADD COLUMN image_url TEXT;

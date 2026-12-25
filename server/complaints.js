@@ -1,6 +1,7 @@
 import { Router } from 'express'
 import pool from './db.js'
 import { requireRole } from './auth.js'
+import { readImage, saveImage } from './upload.js'
 
 const router = Router()
 
@@ -17,11 +18,12 @@ export const toComplaint = (row) => ({
   status: row.status,
   priority: row.priority,
   update: row.latest_update,
+  imageUrl: row.image_url,
   date: formatDate(row.created_at),
   updatedOn: formatDate(row.updated_at),
 })
 
-router.post('/api/complaints', requireRole('student'), async (req, res) => {
+router.post('/api/complaints', requireRole('student'), readImage, async (req, res) => {
   const { title, category, location, description, anonymous } = req.body || {}
   const valid = (text, max) => typeof text === 'string' && text.trim() && text.length <= max
 
@@ -33,10 +35,12 @@ router.post('/api/complaints', requireRole('student'), async (req, res) => {
     const found = await pool.query('SELECT 1 FROM categories WHERE name = $1', [category])
     if (!found.rows[0]) return res.status(400).json({ message: 'Choose a valid category.' })
 
+    const imageUrl = req.file ? await saveImage(req.file) : null
+
     const result = await pool.query(
-      `INSERT INTO complaints (user_id, title, category, location, description, is_anonymous)
-       VALUES ($1, $2, $3, $4, $5, $6) RETURNING id`,
-      [req.user.id, title.trim(), category, location.trim(), description.trim(), anonymous === true]
+      `INSERT INTO complaints (user_id, title, category, location, description, is_anonymous, image_url)
+       VALUES ($1, $2, $3, $4, $5, $6, $7) RETURNING id`,
+      [req.user.id, title.trim(), category, location.trim(), description.trim(), anonymous === 'true', imageUrl]
     )
     res.status(201).json({ message: `Complaint submitted. Your complaint number is ${result.rows[0].id}.` })
   } catch (error) {
